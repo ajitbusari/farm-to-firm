@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm to Firm | Fair prices. Fresh supply.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home')"><span class="brand-mark">🌱</span><span>farm<span class="brand-green">to</span>firm<small>FAIR TRADE. DIRECT CONNECTION.</small></span></a>
+  <button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+  <nav class="nav">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('crops')">Explore crops</a>
+    <a href="#" onclick="showPage('how')">How it works</a>
+    <a href="#" onclick="showPage('about')">About us</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn btn-light" onclick="showPage('login')">Log in</button>
+    <button class="btn btn-primary" onclick="showPage('register')">Get started</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> A fairer way to trade agriculture</div>
+      <h1>From the farm.<br><em>Direct to your firm.</em></h1>
+      <p class="hero-lead">One trusted connection between farmers and companies. Better opportunities for growers. Fresh, quality-assured produce for buyers.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-large" onclick="showPage('register')">Join Farm to Firm <span>→</span></button>
+        <button class="btn btn-outline btn-large" onclick="showPage('crops')">Explore available crops</button>
+      </div>
+      <div class="hero-note"><span>✓</span> Transparent prices <span>✓</span> Quality checked <span>✓</span> Direct farmer payments</div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-image"><div class="image-label"><b>Grown with care.</b><span>Connected with trust.</span></div></div>
+      <div class="floating-card"><span class="float-icon">🌾</span><div><b>Farmers first</b><small>Fair and transparent trade</small></div></div>
+      <div class="round-stamp">FRESH<br> & FAIR</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>01</b><span>Trusted platform</span></div><div><b>02</b><span>Quality verification</span></div><div><b>03</b><span>Direct connections</span></div><div><b>04</b><span>Reliable delivery</span></div>
+  </div>
+  <section class="section">
+    <div class="section-heading"><div><div class="eyebrow">THE CHALLENGE</div><h2>A better journey for every crop.</h2></div><p>We make the journey from farmer to company simpler, clearer and fairer.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card"><span class="feature-icon">🤝</span><h3>Fewer middlemen</h3><p>Bring farmers and companies together through one trusted platform.</p></article>
+      <article class="feature-card"><span class="feature-icon">🔎</span><h3>Quality you can trust</h3><p>Our team checks crop quality before verified listings reach buyers.</p></article>
+      <article class="feature-card"><span class="feature-icon">💳</span><h3>Clear payments</h3><p>Track order and payment status, with payment intended directly for the farmer.</p></article>
+    </div>
+  </section>
+  <section class="cta-band"><div><div class="eyebrow light">GROW TOGETHER</div><h2>Good for farmers.<br>Good for businesses.</h2></div><button class="btn btn-white" onclick="showPage('register')">Create your account →</button></section>
+</section>
+
+<section id="crops" class="page">
+  <div class="page-banner"><div class="eyebrow">FRESH FROM OUR FARMERS</div><h1>Explore available crops</h1><p>Browse food grains, pulses and oilseed commodities. This platform focuses on agricultural raw materials for food and processing companies.</p></div>
+  <div class="content-wrap">
+    <div class="toolbar"><input id="cropSearch" placeholder="Search crop or location..." oninput="renderCrops()"><select id="cropCategory" onchange="renderCrops()"><option value="">All commodities</option><option>Food grains</option><option>Pulses</option><option>Oilseeds</option></select></div>
+    <div id="cropGrid" class="crop-grid"></div>
+  </div>
+</section>
+
+<section id="how" class="page">
+  <div class="page-banner"><div class="eyebrow">SIMPLE. TRANSPARENT. TRUSTED.</div><h1>How Farm to Firm works</h1><p>From farmer registration to delivery and payment, every step has a clear purpose.</p></div>
+  <div class="content-wrap steps-grid">
+    <article><b>01</b><span>🧑‍🌾</span><h3>Register</h3><p>Farmers register online, or contact our team for assisted registration.</p></article>
+    <article><b>02</b><span>🌱</span><h3>List crops</h3><p>Crop name, quantity, expected price, location and farmer details are recorded.</p></article>
+    <article><b>03</b><span>✓</span><h3>Quality check</h3><p>Our team visits the farmer or collection location and checks crop quality.</p></article>
+    <article><b>04</b><span>🏢</span><h3>Company orders</h3><p>Companies view verified crops and submit an order or offer.</p></article>
+    <article><b>05</b><span>🚚</span><h3>Delivery</h3><p>Our team coordinates transport and delivery to the company.</p></article>
+    <article><b>06</b><span>💸</span><h3>Payment</h3><p>Receipt is confirmed and payment is recorded for transfer to the farmer.</p></article>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="page-banner"><div class="eyebrow">OUR PURPOSE</div><h1>Making agricultural trade fairer.</h1><p>Farm to Firm is designed to replace a long chain of agents with one transparent connection between farmers and companies.</p></div>
+  <div class="content-wrap about-grid"><div class="about-visual">🌾<div>FARMER <span>↔</span> FARM TO FIRM <span>↔</span> COMPANY</div></div><div><h2>One trusted link.</h2><p>Farmers can share what they grow, while companies can discover supply that meets their needs. Our team supports farmer onboarding, crop quality checks, order coordination and delivery.</p><p>Our goal is to improve price transparency, create reliable market access and help companies source fresh, traceable produce.</p><button class="btn btn-primary" onclick="showPage('register')">Be part of the platform →</button></div></div>
+</section>
+
+<section id="register" class="page">
+  <div class="page-banner"><div class="eyebrow">JOIN OUR NETWORK</div><h1>Create your account</h1><p>Choose how you want to use Farm to Firm.</p></div>
+  <div class="form-card">
+    <div class="role-tabs"><button class="selected" id="farmerTab" onclick="setRole('Farmer')">🌱 Farmer</button><button id="companyTab" onclick="setRole('Company')">🏢 Company</button></div>
+    <form id="registerForm" onsubmit="registerUser(event)">
+      <input type="hidden" id="role" value="Farmer">
+      <div class="form-grid"><label>Full name / Contact person<input required id="fullName" placeholder="Enter your name"></label><label>Mobile number<input required id="phone" type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number"></label><label>Email address<input id="email" type="email" placeholder="name@example.com"></label><label id="locationLabel">Village / Location<input required id="location" placeholder="Village, Taluk, District"></label><label id="extraLabel">Farm / Crop details<input id="extra" placeholder="Example: 3 acres, paddy"></label><label>Password<input required id="password" type="password" minlength="6" placeholder="At least 8 characters"></label></div>
+      <label class="checkline"><input type="checkbox" required> I agree that the details provided are accurate.</label>
+      <button class="btn btn-primary btn-large full">Create account</button>
+      <p class="form-foot">Already registered? <a href="#" onclick="showPage('login')">Log in</a></p>
+    </form>
+  </div>
+</section>
+
+<section id="login" class="page">
+  <div class="page-banner"><div class="eyebrow">WELCOME BACK</div><h1>Log in to your account</h1><p>Access your Farm to Firm dashboard.</p></div>
+  <div class="form-card narrow"><form onsubmit="loginUser(event)"><label>Mobile number<input id="loginPhone" required type="tel" placeholder="Enter registered mobile number"></label><label>Password<input id="loginPassword" required type="password" placeholder="Enter password"></label><button class="btn btn-primary btn-large full">Log in</button><p class="form-foot">New to Farm to Firm? <a href="#" onclick="showPage('register')">Create account</a></p><p class="demo-note">Demo tip: Register an account first on this browser to try the dashboard.</p></form></div>
+</section>
+
+<section id="dashboard" class="page">
+  <div class="dashboard-head"><div><div class="eyebrow">YOUR WORKSPACE</div><h1 id="welcomeTitle">Dashboard</h1><p id="welcomeSub">Manage your Farm to Firm activity.</p></div><button class="btn btn-outline" onclick="logout()">Log out</button></div>
+  <div class="dashboard-stats" id="dashboardStats"></div>
+  <div class="dashboard-panel"><div class="panel-heading"><div><h2 id="panelTitle">Your activity</h2><p id="panelDesc">Your latest platform activity.</p></div><button class="btn btn-primary" id="panelAction" onclick="showPage('addCrop')">+ Add crop</button></div><div id="dashboardContent"></div></div>
+</section>
+
+<section id="addCrop" class="page">
+  <div class="page-banner"><div class="eyebrow">FARMER WORKSPACE</div><h1>Add a crop listing</h1><p>List only food grains, pulses and oilseeds such as wheat, soybean, maize and rice. Your listing will be marked pending until your team verifies its quality.</p></div>
+  <div class="form-card"><form onsubmit="addCrop(event)"><div class="form-grid"><label>Commodity<select id="newCrop" required><option value="">Select commodity</option><option>Wheat</option><option>Soybean</option><option>Maize</option><option>Rice</option><option>Jowar</option><option>Bajra</option><option>Tur Dal</option><option>Chana (Gram)</option><option>Groundnut</option><option>Sunflower Seed</option><option>Mustard Seed</option></select></label><label>Category<select id="newCategory" required><option>Food grains</option><option>Pulses</option><option>Oilseeds</option></select></label><label>Available quantity<input id="newQty" required type="number" min="1" placeholder="Quantity in kg"></label><label>Expected price (₹ / kg)<input id="newPrice" required type="number" min="1" placeholder="e.g. 25"></label><label>Farm location<input id="newLocation" required placeholder="Village, District"></label><label>Harvest / availability date<input id="newDate" type="date"></label><label class="wide">Crop description<textarea id="newDescription" rows="3" placeholder="Add variety, harvest details or other information"></textarea></label></div><button class="btn btn-primary btn-large full">Submit for quality check</button></form></div>
+</section>
+
+<section id="order" class="page">
+  <div class="page-banner"><div class="eyebrow">COMPANY WORKSPACE</div><h1>Place an order</h1><p>Send a bulk order request for a verified food commodity.</p></div>
+  <div class="form-card"><form onsubmit="placeOrder(event)"><div class="form-grid"><label>Crop listing<select id="orderCrop"></select></label><label>Required quantity (kg)<input id="orderQty" required type="number" min="1" placeholder="Enter quantity"></label><label>Company / Buyer name<input id="orderCompany" required placeholder="Company name"></label><label>Delivery location<input id="orderLocation" required placeholder="Delivery address"></label><label class="wide">Additional requirements<textarea id="orderNotes" rows="3" placeholder="Quality, packaging or delivery requirements"></textarea></label></div><button class="btn btn-primary btn-large full">Submit order request</button></form></div>
+</section>
+
+<section id="admin" class="page">
+  <div class="dashboard-head"><div><div class="eyebrow">ADMIN WORKSPACE</div><h1>Platform administration</h1><p>Verify food-commodity listings and coordinate company orders.</p></div><button class="btn btn-outline" onclick="logout()">Log out</button></div>
+  <div class="dashboard-panel"><div class="panel-heading"><div><h2>Pending crop verification</h2><p>Approve only after your team has completed the physical quality check.</p></div></div><div id="adminCrops"></div></div>
+  <div class="dashboard-panel"><div class="panel-heading"><div><h2>Orders and fulfilment</h2><p>Update order progress after the real-world step is completed.</p></div></div><div id="adminOrders"></div></div>
+</section>
+
+</main>
+
+<footer><div class="footer-brand">🌱 farm<span>to</span>firm</div><p>Connecting farmers and companies through fair, transparent trade.</p><div>© 2026 Farm to Firm · Prototype website</div></footer>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
